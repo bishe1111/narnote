@@ -1,4 +1,4 @@
-# opennote
+# narnote
 
 it is a termial-base simple note.
 
@@ -14,10 +14,10 @@ sudo dnf install clang
 sudo pacman -S clang
 ```
 
-then download opennote:
+then download narnote:
 ```bash
-git clone https://github.com/bishe1111/bishe_opennote.git
-cd bishe_opennote
+git clone https://github.com/bishe1111/narnote.git
+cd narnote
 ```
 then:
 ```bash

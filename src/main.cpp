@@ -32,6 +32,19 @@ void savenotes(const deque<string>& notes) {
     out.close();
 }
 
+void findnotes(const deque<string>& notes, const string& keyword){
+    bool found = false;
+    for(size_t i = 0; i < notes.size(); i++){
+        if(notes[i].find(keyword) != string::npos){
+        cout << "i find this peak in:\n" << notes[i + 1] << "\n" << "note!\n";
+        found = true;
+        }
+        else if(!found){
+        cout << "i cant find your peak.\n";
+        }
+    }
+}
+
 int main()
 {
     const char* file = "zakhire.txt";
@@ -43,7 +56,7 @@ int main()
         out.close();
     }
     cout << "wellcome to narnote\n";
-    cout << "rd to read, mk to write note,ex to exit,ed to edit\n";
+    cout << "rd to read, mk to write note,ex to exit,ed to edit, fd to search\n";
     deque<string> notes;
     loadnotes(notes);
     while(1 == 1){
@@ -53,6 +66,7 @@ int main()
         string rd = "rd";
         string mk = "mk";
         string ed = "ed";
+        string fd = "fd";
 
         if(dastur == ex){
             savenotes(notes);
@@ -64,7 +78,7 @@ int main()
             cin.ignore();
             getline(cin, matn);
             notes.push_back(matn);
-            cout << "what do you want to do? mk or ed or rd?\n";
+            cout << "what do you want to do? mk or ed or rd or fd?\n";
         }
         else if(dastur == rd){
 
@@ -87,7 +101,7 @@ int main()
             }
             else{
                 cout << "your wanted note:\n" << notes[x - 1]<<"\n";
-                cout << "what do you want to do? mk or ed or rd?\n";
+                cout << "what do you want to do? mk or ed or rd or fd?\n";
             }
         }
         else if(dastur == ed){
@@ -96,7 +110,7 @@ int main()
             cin >> x;
             int sznt= notes.size();
             if(notes.empty()){
-                cout << "first write note , then read notes!\n";
+                cout << "first write note , then edit notes!\n";
                 continue;
             }
             else if(x <= 0){
@@ -108,18 +122,37 @@ int main()
                 continue;
             }
             else{
+                cout << "it is your note before edit:" << notes[x-1] << "\n";
                 cout << "write your edited text for note\n";
                 string matn;
                 cin.ignore();
                 getline(cin, matn);
                 notes[x - 1]= matn;
                 cout << "note edited!\n";
-                cout << "what do you want to do? mk or rd or ed?\n";
+                cout << "what do you want to do? mk or rd or ed or fd?\n";
+
 
 
             }
 
         }
+        else if(dastur == fd){
+            cout << "you want search a keyword in your notes? just type it!\n";
+            string keyword;
+            cin.ignore();
+            getline(cin, keyword);
+            findnotes(notes, keyword);
+            cout << "what do you want to do? mk or rd or ed or fd?\n";
+
+
+
+
+
+
+
+
+        }
+
         else{
             cout << "enter mk or rd or ex or ed!";
             continue;

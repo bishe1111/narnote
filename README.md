@@ -25,7 +25,7 @@ cd src
 clang++ main.cpp -o note
 ./note
 ```
-mk to write,rd to read and ex to exit
+mk to write,rd to read, fd to search, ed to edit and ex to exit
 # connect us
 [telegram](https://t.me/ildbishe) |
 [chat](t.me/ildbishegp)
